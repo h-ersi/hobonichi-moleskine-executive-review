@@ -77,7 +77,7 @@ with tabs[0]:
         color=alt.Color("brand:N", scale=COLORS, legend=alt.Legend(orient="top", title=None)),
         tooltip=["week:T", "brand", "interest"])
     rules = alt.Chart(w[w.launch_week & (w.brand == w.brand.iloc[0])]).mark_rule(strokeDash=[2, 3], color=HOBO, opacity=.5).encode(x="week:T")
-    st.altair_chart((rules + line).properties(height=340), use_container_width=True)
+    st.altair_chart((rules + line).properties(height=340))
     st.caption("Google Trends, worldwide, weekly. Dotted lines = Hobonichi launch weeks (around Sept 1).")
 
     l, r = st.columns(2)
@@ -87,7 +87,7 @@ with tabs[0]:
         st.altair_chart(alt.Chart(s).mark_rect().encode(
             x=alt.X("month:N", sort=alt.SortField("month_num"), title=None), y=alt.Y("brand:N", title=None),
             color=alt.Color("avg_interest:Q", scale=alt.Scale(scheme="oranges"), title="Avg"),
-            tooltip=["brand", "month", alt.Tooltip("avg_interest:Q", format=".1f")]).properties(height=140), use_container_width=True)
+            tooltip=["brand", "month", alt.Tooltip("avg_interest:Q", format=".1f")]).properties(height=140))
     with r:
         st.subheader("The gap is closing")
         yy = yearly[(yearly.year.between(y0, y1)) & (yearly.brand.isin(brands))]
@@ -97,7 +97,7 @@ with tabs[0]:
             color=alt.Color("brand:N", scale=COLORS, legend=alt.Legend(orient="top", title=None)),
             column=alt.Column("year:O", title=None, header=alt.Header(labelOrient="bottom", labelColor="#a3acb9", labelFontSize=12)),
             tooltip=["year", "brand", "avg_interest"]).properties(width=48, height=220))
-    st.dataframe(h2h_show[h2h.year.between(y0, y1)].sort_values("year").reset_index(drop=True), use_container_width=True)
+    st.dataframe(h2h_show[h2h.year.between(y0, y1)].sort_values("year").reset_index(drop=True))
 
 # ---------- social & scarcity
 with tabs[1]:
@@ -122,14 +122,14 @@ with tabs[1]:
             color=alt.Color("brand:N", scale=COLORS, legend=alt.Legend(orient="top", title=None)),
             tooltip=["brand", "item", "official", "seen", "change_pct", "where_seen"])
         zero = alt.Chart(pd.DataFrame({"x": [0]})).mark_rule(color="#a3acb9").encode(x="x:Q")
-        st.altair_chart((bars + zero).properties(height=220), use_container_width=True)
+        st.altair_chart((bars + zero).properties(height=220))
         st.caption("Right of zero = fans pay MORE than the shop price (resale). Left of zero = brand cuts its own price (sale). Sources: Mercari Japan resale asks, Sept 2026; moleskine.com sale page, Dec 2026.")
         st.caption("Hobonichi: Mercari Japan resale asks, Sept 2026. Moleskine: moleskine.com sale page, Dec 2026.")
 
 # ---------- website
 with tabs[2]:
     st.subheader("What each brand shows a U.S. shopper (Dec 9, 2026)")
-    st.dataframe(web[web.brand.isin(brands)], use_container_width=True)
+    st.dataframe(web[web.brand.isin(brands)])
     shots = [("hobo_ranking_soldout.jpg", "Hobonichi", "Bestsellers out of stock"), ("hobo_ship_us.jpg", "Hobonichi", "Ships direct from Japan"),
              ("tiktok_hobonichi.jpg", "Hobonichi", "#hobonichi"), ("mole_sale_collab.jpg", "Moleskine", "Collab at 50% off"),
              ("mole_classic_26.jpg", "Moleskine", "Classic, $26"), ("mole_home_pins.jpg", "Moleskine", "Homepage"),
@@ -137,7 +137,7 @@ with tabs[2]:
     shots = [s for s in shots if s[1] in brands]
     cols = st.columns(4)
     for i, (f, b, cap) in enumerate(shots):
-        cols[i % 4].image(str(ROOT / "evidence" / f), caption=f"{b}: {cap}", use_column_width=True)
+        cols[i % 4].image(str(ROOT / "evidence" / f), caption=f"{b}: {cap}")
 
 # ---------- CLV
 with tabs[3]:
@@ -172,4 +172,4 @@ with tabs[5]:
     dv = q(v)
     if "year" in dv.columns:
         dv = dv.assign(year=dv.year.astype(str))
-    st.dataframe(dv, use_container_width=True)
+    st.dataframe(dv)
