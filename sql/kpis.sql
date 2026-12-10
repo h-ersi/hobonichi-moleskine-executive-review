@@ -1,0 +1,8 @@
+create or replace view KPIS(
+	BRAND,
+	METRIC,
+	PERIOD,
+	VALUE,
+	UNIT,
+	SOURCE
+) as SELECT * FROM RAW.FINANCIALS;
